@@ -1,5 +1,6 @@
 
-from ollama import chat
+from google import genai
+import os
 
 
 def generate_insights(question, query_result):
@@ -53,14 +54,13 @@ IMPORTANT RULES:
 6. Do not generate SQL.
 """
 
-    response = chat(
-        model="qwen2.5-coder:3b",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    client = genai.Client(api_key=api_key)
+
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
     )
 
-    return response.message.content.strip()
+    return response.text.strip()
