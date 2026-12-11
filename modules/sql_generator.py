@@ -1,6 +1,7 @@
 
 import re
-from ollama import chat
+import os
+from google import genai
 
 
 def generate_sql(question, columns):
@@ -26,17 +27,16 @@ def generate_sql(question, columns):
     SQL Query:
     """
 
-    response = chat(
-        model="qwen2.5-coder:3b",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    client = genai.Client(api_key=api_key)
+
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt
     )
 
-    sql = response.message.content.strip()
+    sql = response.text.strip()
 
     sql = re.sub(r"`+", "", sql)
     sql = re.sub(r"^\s*sql\s*", "", sql, flags=re.IGNORECASE)
