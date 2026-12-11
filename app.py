@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import re
@@ -26,12 +27,13 @@ st.set_page_config(
 
 
 # =====================================================
-# COLOURFUL INTERFACE STYLING
+# INTERFACE STYLING
 # =====================================================
 
 st.markdown(
     """
     <style>
+
     .stApp {
         background: linear-gradient(
             135deg,
@@ -46,10 +48,7 @@ st.markdown(
         background: rgba(245, 247, 255, 0.85);
     }
 
-
-    /* =================================================
-       SIDEBAR
-    ================================================= */
+    /* SIDEBAR */
 
     [data-testid="stSidebar"] {
         background: linear-gradient(
@@ -60,8 +59,6 @@ st.markdown(
         );
     }
 
-    /* General sidebar text - WHITE */
-
     [data-testid="stSidebar"] h1,
     [data-testid="stSidebar"] h2,
     [data-testid="stSidebar"] h3,
@@ -71,8 +68,6 @@ st.markdown(
         color: #ffffff !important;
     }
 
-    /* Workspace and AI System headings - BLACK */
-
     [data-testid="stSidebar"] .sidebar-black-heading {
         color: #ffffff !important;
         font-size: 1.17em;
@@ -80,23 +75,15 @@ st.markdown(
         margin-bottom: 0.5rem;
     }
 
-    /* Workspace uploader text - BLACK */
-
     [data-testid="stSidebar"] [data-testid="stFileUploader"] label,
-    [data-testid="stSidebar"] [data-testid="stFileUploader"] label p{
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] label p {
         color: #ffffff !important;
     }
-
-    
-    /* Text inside the upload box - BLACK */
 
     [data-testid="stSidebar"] [data-testid="stFileUploader"] section,
     [data-testid="stSidebar"] [data-testid="stFileUploader"] section * {
         color: #000000 !important;
     }
-    
-
-    /* File uploader */
 
     [data-testid="stSidebar"] [data-testid="stFileUploader"] {
         background: rgba(255, 255, 255, 0.10);
@@ -111,8 +98,6 @@ st.markdown(
         border: 1px solid #cbd5e1 !important;
     }
 
-    /* AI System success message - BLACK */
-
     [data-testid="stSidebar"] [data-testid="stAlert"],
     [data-testid="stSidebar"] [data-testid="stAlert"] p,
     [data-testid="stSidebar"] [data-testid="stAlert"] span,
@@ -120,18 +105,13 @@ st.markdown(
         color: #000000 !important;
     }
 
-    /* AI System details - WHITE */
-
     [data-testid="stSidebar"] .ai-system-details,
     [data-testid="stSidebar"] .ai-system-details p,
     [data-testid="stSidebar"] .ai-system-details strong {
         color: #ffffff !important;
     }
 
-
-    /* =================================================
-       HEADINGS
-    ================================================= */
+    /* HEADINGS */
 
     h1 {
         color: #1e3a8a !important;
@@ -143,10 +123,7 @@ st.markdown(
         font-weight: 700 !important;
     }
 
-
-    /* =================================================
-       METRIC CARDS
-    ================================================= */
+    /* METRIC CARDS */
 
     [data-testid="stMetric"] {
         background: linear-gradient(
@@ -170,10 +147,7 @@ st.markdown(
         font-weight: 800;
     }
 
-
-    /* =================================================
-       TABS
-    ================================================= */
+    /* TABS */
 
     button[data-baseweb="tab"] {
         color: #4338ca;
@@ -185,10 +159,7 @@ st.markdown(
         border-bottom: 3px solid #2563eb !important;
     }
 
-
-    /* =================================================
-       BUTTONS
-    ================================================= */
+    /* BUTTONS */
 
     .stButton > button,
     .stDownloadButton > button {
@@ -215,10 +186,7 @@ st.markdown(
         transform: translateY(-1px);
     }
 
-
-    /* =================================================
-       CONTAINERS
-    ================================================= */
+    /* CONTAINERS */
 
     [data-testid="stVerticalBlockBorderWrapper"] {
         border-radius: 14px;
@@ -232,19 +200,13 @@ st.markdown(
         overflow: hidden;
     }
 
-
-    /* =================================================
-       ALERTS
-    ================================================= */
+    /* ALERTS */
 
     [data-testid="stAlert"] {
         border-radius: 12px;
     }
 
-
-    /* =================================================
-       CHAT MESSAGES
-    ================================================= */
+    /* CHAT */
 
     [data-testid="stChatMessage"] {
         background: rgba(255, 255, 255, 0.88);
@@ -254,10 +216,7 @@ st.markdown(
         margin-bottom: 10px;
     }
 
-
-    /* =================================================
-       PROGRESS BAR
-    ================================================= */
+    /* PROGRESS */
 
     [data-testid="stProgressBar"] > div > div > div > div {
         background: linear-gradient(
@@ -304,8 +263,6 @@ with st.sidebar:
 
     st.divider()
 
-    # WORKSPACE
-
     st.markdown(
         '<h3 class="sidebar-black-heading">Workspace</h3>',
         unsafe_allow_html=True
@@ -319,8 +276,6 @@ with st.sidebar:
 
     st.divider()
 
-    # NAVIGATION
-
     st.subheader("Navigation")
 
     st.markdown("📊 Dashboard")
@@ -329,21 +284,19 @@ with st.sidebar:
 
     st.divider()
 
-    # AI SYSTEM
-
     st.markdown(
         '<h3 class="sidebar-black-heading">AI System</h3>',
         unsafe_allow_html=True
     )
 
-    st.success("Ollama is configured")
+    st.success("Gemini API Connected")
 
     st.markdown(
         """
         <div class="ai-system-details">
-            <p><strong>Model:</strong> Qwen 2.5 Coder 3B</p>
-            <p><strong>Mode:</strong> Local Processing</p>
-            <p>Your dataset is processed locally.</p>
+            <p><strong>Model:</strong> Gemini 3.5 Flash Lite</p>
+            <p><strong>Mode:</strong> Cloud AI Processing</p>
+            <p>Powered by Google Gemini API.</p>
         </div>
         """,
         unsafe_allow_html=True
@@ -392,7 +345,7 @@ if uploaded_file is None:
         "your analytics dashboard."
     )
 
-    st.subheader("Your analytics workspace")
+    st.subheader("Your Analytics Workspace")
 
     col1, col2, col3 = st.columns(3)
 
@@ -458,7 +411,7 @@ except Exception as error:
 
 
 # =====================================================
-# DATA QUALITY INFORMATION
+# DATA QUALITY
 # =====================================================
 
 missing_count = int(df.isnull().sum().sum())
@@ -515,8 +468,6 @@ with dashboard_tab:
 
     st.subheader("Dataset Overview")
 
-    # KPI CARDS
-
     k1, k2, k3, k4 = st.columns(4)
 
     with k1:
@@ -545,8 +496,6 @@ with dashboard_tab:
 
     st.divider()
 
-    # DATA QUALITY
-
     st.subheader("Data Quality")
 
     q1, q2 = st.columns([2, 1])
@@ -572,8 +521,6 @@ with dashboard_tab:
         )
 
     st.divider()
-
-    # DATA VISUALIZATION
 
     st.subheader("Dataset Visualization")
 
@@ -652,8 +599,6 @@ with dashboard_tab:
 
     st.divider()
 
-    # DATASET PREVIEW
-
     st.subheader("Recent Records")
 
     st.dataframe(
@@ -679,8 +624,6 @@ with assistant_tab:
         "Example: Which contract type has the highest customer churn?"
     )
 
-    # CREATE SQLITE DATABASE
-
     connection = create_database(
         df,
         db_name=":memory:"
@@ -688,7 +631,7 @@ with assistant_tab:
 
     try:
 
-        # DISPLAY CHAT HISTORY
+        # CHAT HISTORY
 
         for message in st.session_state.messages:
 
@@ -717,7 +660,7 @@ with assistant_tab:
 
                     # GENERATE SQL
 
-                    with st.spinner("Qwen is generating SQL..."):
+                    with st.spinner("Gemini is generating SQL..."):
 
                         sql = generate_sql(
                             question,
@@ -777,7 +720,7 @@ with assistant_tab:
                             cleaned_sql
                         )
 
-                    # AUTOMATIC CHART GENERATION
+                    # AUTOMATIC VISUALIZATION
 
                     st.subheader("📊 AI-Generated Visualization")
 
@@ -805,7 +748,7 @@ with assistant_tab:
                     st.session_state.latest_sql = cleaned_sql
                     st.session_state.latest_question = question
 
-                    # GENERATE AI INSIGHTS
+                    # GENERATE BUSINESS INSIGHTS
 
                     with st.spinner("Generating AI insights..."):
 
@@ -815,8 +758,6 @@ with assistant_tab:
                         )
 
                     st.session_state.latest_insights = insights
-
-                    # INSIGHTS ARE DISPLAYED ONLY IN THE REPORT PANEL
 
                 except Exception as error:
 
@@ -829,9 +770,7 @@ with assistant_tab:
                         "content": error_message
                     })
 
-        # =============================================
-        # BUSINESS INSIGHTS REPORT PANEL
-        # =============================================
+        # BUSINESS INSIGHTS REPORT
 
         if st.session_state.latest_insights:
 
@@ -851,7 +790,7 @@ with assistant_tab:
 
                 st.caption(
                     "Generated by DataMind AI using "
-                    "Ollama + Qwen 2.5 Coder 3B"
+                    "Google Gemini 3.5 Flash Lite"
                 )
 
                 st.download_button(
@@ -862,9 +801,7 @@ with assistant_tab:
                     key="download_insights"
                 )
 
-        # =============================================
         # LATEST QUERY RESULTS
-        # =============================================
 
         if st.session_state.latest_result is not None:
 
@@ -908,8 +845,6 @@ with explorer_tab:
         "and data quality."
     )
 
-    # COLUMN INFORMATION
-
     column_info = pd.DataFrame({
         "Column Name": df.columns,
         "Data Type": [
@@ -934,8 +869,6 @@ with explorer_tab:
     )
 
     st.divider()
-
-    # MISSING VALUE ANALYSIS
 
     st.markdown("### Missing Value Analysis")
 
@@ -972,8 +905,6 @@ with explorer_tab:
 
     st.divider()
 
-    # STATISTICAL SUMMARY
-
     st.markdown("### Statistical Summary")
 
     st.dataframe(
@@ -989,11 +920,11 @@ with explorer_tab:
 st.divider()
 
 st.caption(
-    "DataMind AI | Local LLM-Powered Conversational "
+    "DataMind AI | Cloud-Based AI Conversational "
     "Data Analytics Platform"
 )
 
 st.caption(
-    "Built with Python • Pandas • SQLite • Ollama • "
-    "Qwen • Streamlit • Plotly"
+    "Built with Python • Pandas • SQLite • "
+    "Gemini API • Streamlit • Plotly"
 )
